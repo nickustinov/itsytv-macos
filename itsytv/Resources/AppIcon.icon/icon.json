@@ -1,0 +1,111 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.87843,0.87843,0.87843,1.00000",
+      "srgb:0.81569,0.81569,0.81569,1.00000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.5,
+        "y" : 0
+      },
+      "stop" : {
+        "x" : 0.5,
+        "y" : 0.7
+      }
+    }
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "arrows.svg",
+          "name" : "arrows"
+        },
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.06275,0.06275,0.06275,1.00000",
+                  "srgb:0.12549,0.12549,0.12549,1.00000"
+                ]
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.25098,0.25098,0.25098,1.00000",
+                  "srgb:0.31373,0.31373,0.31373,1.00000"
+                ]
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.25098,0.25098,0.25098,1.00000",
+                  "srgb:0.31373,0.31373,0.31373,1.00000"
+                ]
+              }
+            }
+          ],
+          "glass" : false,
+          "image-name" : "inner ring.svg",
+          "name" : "inner ring"
+        },
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.12549,0.12549,0.12549,1.00000",
+                  "srgb:0.06275,0.06275,0.06275,1.00000"
+                ]
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.31373,0.31373,0.31373,1.00000",
+                  "srgb:0.25098,0.25098,0.25098,1.00000"
+                ]
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.31373,0.31373,0.31373,1.00000",
+                  "srgb:0.25098,0.25098,0.25098,1.00000"
+                ]
+              }
+            }
+          ],
+          "glass" : false,
+          "image-name" : "outer ring.svg",
+          "name" : "outer ring"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

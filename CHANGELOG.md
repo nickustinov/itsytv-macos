@@ -4,6 +4,7 @@
 
 - Add "Close when clicking outside" to the remote's ⋯ menu – with it on, a click anywhere outside the remote closes it, as ⌘W does. Clicks on the remote, its menus and the menu bar icon don't count. Off by default (#68, thanks @Yell0whead)
 - New menu bar icon – a remote's clickpad instead of the TV, so it reads as a remote and fits in with the other icons in the menu bar (#69, thanks @Yell0whead for the request and @stavr0cks for the icon)
+- New app icon – arrows instead of dots, with dark and tinted versions on macOS 26 and later (thanks @stavr0cks)
 
 ## 1.9.1
 
