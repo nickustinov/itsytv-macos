@@ -10,5 +10,96 @@
                  description="Resume playback on the connected Apple TV. No-op if nothing is loaded or it is already playing.">
             <cocoa class="ITSPlayScriptCommand"/>
         </command>
+        <command name="toggle play pause" code="iTSvtogl"
+                 description="Toggle playback between play and pause on the connected Apple TV.">
+            <cocoa class="ITSTogglePlayPauseScriptCommand"/>
+        </command>
+        <command name="skip forward" code="iTSvskpf"
+                 description="Skip forward in the current playback (defaults to 15 seconds).">
+            <cocoa class="ITSSkipForwardScriptCommand"/>
+            <parameter name="by" code="sByS" type="integer" optional="yes"
+                       description="Number of seconds to skip forward (default 15).">
+                <cocoa key="seconds"/>
+            </parameter>
+        </command>
+        <command name="skip backward" code="iTSvskpb"
+                 description="Skip backward in the current playback (defaults to 15 seconds).">
+            <cocoa class="ITSSkipBackwardScriptCommand"/>
+            <parameter name="by" code="sByS" type="integer" optional="yes"
+                       description="Number of seconds to skip backward (default 15).">
+                <cocoa key="seconds"/>
+            </parameter>
+        </command>
+        <command name="next track" code="iTSvnxtr"
+                 description="Skip to the next track or chapter.">
+            <cocoa class="ITSNextTrackScriptCommand"/>
+        </command>
+        <command name="previous track" code="iTSvprtr"
+                 description="Return to the previous track or chapter.">
+            <cocoa class="ITSPreviousTrackScriptCommand"/>
+        </command>
+        <command name="toggle mute" code="iTSvmute"
+                 description="Toggle mute on the connected Apple TV or receiver.">
+            <cocoa class="ITSToggleMuteScriptCommand"/>
+        </command>
+        <command name="volume up" code="iTSvvolu"
+                 description="Increase volume on the connected Apple TV.">
+            <cocoa class="ITSVolumeUpScriptCommand"/>
+        </command>
+        <command name="volume down" code="iTSvvold"
+                 description="Decrease volume on the connected Apple TV.">
+            <cocoa class="ITSVolumeDownScriptCommand"/>
+        </command>
+        <command name="go home" code="iTSvhome"
+                 description="Press the Home/TV button on the connected Apple TV.">
+            <cocoa class="ITSGoHomeScriptCommand"/>
+        </command>
+        <command name="go back" code="iTSvback"
+                 description="Press the Back/Menu button on the connected Apple TV.">
+            <cocoa class="ITSGoBackScriptCommand"/>
+        </command>
+        <command name="sleep tv" code="iTSvslep"
+                 description="Put the connected Apple TV to sleep.">
+            <cocoa class="ITSSleepTVScriptCommand"/>
+        </command>
+        <command name="wake tv" code="iTSvwake"
+                 description="Wake the connected Apple TV.">
+            <cocoa class="ITSWakeTVScriptCommand"/>
+        </command>
+        <command name="press" code="iTSvprss"
+                 description="Press a named remote button (up, down, left, right, select, menu, home, playPause, volumeUp, volumeDown, siri, screensaver, sleep, wake).">
+            <cocoa class="ITSPressButtonScriptCommand"/>
+            <direct-parameter type="text" description="Button name to press."/>
+        </command>
+        <command name="launch app" code="iTSvlnch"
+                 description="Launch an installed Apple TV app by bundle ID or app name.">
+            <cocoa class="ITSLaunchAppScriptCommand"/>
+            <direct-parameter type="text" description="App bundle ID (e.g. com.netflix.Netflix) or display name."/>
+        </command>
+        <command name="open remote" code="iTSvopen"
+                 description="Open the Itsytv floating remote window for the specified or last paired Apple TV.">
+            <cocoa class="ITSOpenRemoteScriptCommand"/>
+            <direct-parameter type="text" optional="yes" description="Optional Apple TV name or device ID."/>
+        </command>
+        <command name="connect tv" code="iTSvconn"
+                 description="Connect to an Apple TV in the background without opening the remote window.">
+            <cocoa class="ITSConnectTVScriptCommand"/>
+            <direct-parameter type="text" optional="yes" description="Optional Apple TV name or device ID (defaults to last connected)."/>
+        </command>
+        <command name="get status" code="iTSvstat"
+                 description="Return JSON with connection state, device name, and Now Playing metadata.">
+            <cocoa class="ITSGetStatusScriptCommand"/>
+            <result type="text" description="JSON status object."/>
+        </command>
+        <command name="list apps" code="iTSvapps"
+                 description="Return JSON array of launchable apps on the connected Apple TV.">
+            <cocoa class="ITSListAppsScriptCommand"/>
+            <result type="text" description="JSON array of {bundleID, name} objects."/>
+        </command>
+        <command name="list devices" code="iTSvdevs"
+                 description="Return JSON array of discovered Apple TVs.">
+            <cocoa class="ITSListDevicesScriptCommand"/>
+            <result type="text" description="JSON array of {id, name, connected, paired} objects."/>
+        </command>
     </suite>
 </dictionary>
