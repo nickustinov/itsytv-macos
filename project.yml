@@ -24,6 +24,9 @@ settings:
 packages:
   ItsytvCore:
     path: ../itsytv-core
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.10.1
 
 schemes:
   itsytv:
@@ -42,7 +45,7 @@ schemes:
   itsytv-appstore:
     build:
       targets:
-        itsytv: all
+        itsytv-appstore: all
         itsytvTests: [test]
     run:
       config: Debug-AppStore
@@ -53,36 +56,46 @@ schemes:
     archive:
       config: Release-AppStore
 
-targets:
-  itsytv:
+targetTemplates:
+  ItsytvBase:
     type: application
     platform: macOS
     sources:
       - path: itsytv
         excludes:
           - "**/*.proto"
+          - Info.plist
+          - Info-Direct.plist
           - itsytv.entitlements
           - itsytv-direct.entitlements
     settings:
       base:
-        INFOPLIST_FILE: itsytv/Info.plist
-        CODE_SIGN_ENTITLEMENTS: itsytv/itsytv.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.itsytv.app
         PRODUCT_NAME: Itsytv
         GENERATE_INFOPLIST_FILE: false
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MARKETING_VERSION: "1.10.0"
-        CURRENT_PROJECT_VERSION: "110001"
+        MARKETING_VERSION: "1.11.0"
+        CURRENT_PROJECT_VERSION: "111001"
         ENABLE_HARDENED_RUNTIME: true
-      configs:
-        Debug:
-          CODE_SIGN_ENTITLEMENTS: itsytv/itsytv-direct.entitlements
-        Release:
-          CODE_SIGN_ENTITLEMENTS: itsytv/itsytv-direct.entitlements
-        Debug-AppStore:
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
-        Release-AppStore:
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
+
+targets:
+  itsytv:
+    templates: [ItsytvBase]
+    settings:
+      base:
+        INFOPLIST_FILE: itsytv/Info-Direct.plist
+        CODE_SIGN_ENTITLEMENTS: itsytv/itsytv-direct.entitlements
+    dependencies:
+      - package: ItsytvCore
+      - package: Sparkle
+
+  itsytv-appstore:
+    templates: [ItsytvBase]
+    settings:
+      base:
+        INFOPLIST_FILE: itsytv/Info.plist
+        CODE_SIGN_ENTITLEMENTS: itsytv/itsytv.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
     dependencies:
       - package: ItsytvCore
   # Logic tests without a host app: the menu bar app would start scanning for Apple TVs (and ask

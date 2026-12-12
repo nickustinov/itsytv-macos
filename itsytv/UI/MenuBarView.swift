@@ -1165,6 +1165,9 @@ struct SettingsView: View {
     @AppStorage(DockIcon.key) private var showInDock = false
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var pairedIDs = KeychainStorage.allPairedDeviceIDs()
+    #if !APPSTORE
+    @ObservedObject private var updates = UpdateChecker.shared
+    #endif
 
     var body: some View {
         Form {
@@ -1207,6 +1210,15 @@ struct SettingsView: View {
                 // Reachable from the app menu once Itsytv is in the Dock.
                 Toggle("Show in Dock", isOn: $showInDock)
                     .onChange(of: showInDock) { _, _ in DockIcon.apply() }
+                #if !APPSTORE
+                Toggle("Automatically check for updates", isOn: $updates.automaticallyChecksForUpdates)
+                LabeledContent("Software updates") {
+                    Button("Check for updates...") {
+                        updates.checkForUpdates()
+                    }
+                    .disabled(!updates.canCheckForUpdates)
+                }
+                #endif
             }
         }
         .formStyle(.grouped)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0
+
+- In-app updates via Sparkle for direct downloads – automatic update checks (toggleable in Settings) and one-click installs from "Check for updates..."
+- Expanded AppleScript dictionary for remote control, app launch, and JSON status queries (enables Raycast and Stream Deck integrations)
+- Updated app icon as an Icon Composer file with dark and tinted variants
+
 ## 1.10.0
 
 - Add "Close when clicking outside" to the remote's ⋯ menu – with it on, a click anywhere outside the remote closes it, as ⌘W does. Clicks on the remote, its menus and the menu bar icon don't count. Off by default (#68, thanks @Yell0whead)

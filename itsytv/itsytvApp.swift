@@ -28,6 +28,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Self.shared = self
         if DockIcon.isOn { DockIcon.apply() }
         appController = AppController(manager: manager, iconLoader: iconLoader)
+        #if !APPSTORE
+        _ = UpdateChecker.shared
+        #endif
         ItsyTVShortcuts.updateAppShortcutParameters()
         // Give the menu bar a moment to place the icon before checking whether it can be seen.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
