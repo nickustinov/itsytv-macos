@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.1
+
+- Fix losing saved Apple TV pairings when a router or sleep proxy appends a Bonjour suffix like "(2)" to the Apple TV's name – credentials now match across collision renames without deleting pairings for other Apple TVs
+- Wake sleeping Apple TVs immediately when scanning starts and while retrying discovery
+- Fix reconnection hanging or looping without backoff when a Companion connection drops during connect or when Apple TV rejects Pair-Verify M4
+
 ## 1.11.0
 
 - In-app updates via Sparkle for direct downloads – automatic update checks (toggleable in Settings) and one-click installs from "Check for updates..."
