@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.2
+
+- Fix the remote quitting when the Apple TV plays something without a fixed length, such as live TV or a live stream – the time next to the progress bar couldn't handle a missing length (thanks Thilo)
+- Keep a saved pairing when the Apple TV reports a new identifier – Itsytv now checks the Apple TV's signature first, and no longer asks to pair again when it's the same Apple TV
+
 ## 1.11.1
 
 - Fix losing saved Apple TV pairings when a router or sleep proxy appends a Bonjour suffix like "(2)" to the Apple TV's name – credentials now match across collision renames without deleting pairings for other Apple TVs
