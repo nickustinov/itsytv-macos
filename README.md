@@ -11,10 +11,7 @@ Control your Apple TV from the Mac menu bar. Type a search with your keyboard, l
 
 **[Download the latest DMG](https://github.com/nickustinov/itsytv-macos/releases/latest)** · [What's new](CHANGELOG.md) · [Website](https://itsytv.app)
 
-<p>
-  <a href="docs/images/remote.png"><img src="docs/images/remote.png" width="49%" alt="Itsytv menu bar remote with playback controls and a directional pad" /></a>
-  <a href="docs/images/nearest-tv.png"><img src="docs/images/nearest-tv.png" width="49%" alt="An arrow marks Office TV as the nearest Apple TV in the device list" /></a>
-</p>
+![Itsytv for Mac with the nearest Apple TV marked in the menu, the full remote and the app launcher](docs/images/overview.png)
 
 ## Install and pair
 
