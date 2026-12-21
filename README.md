@@ -1,4 +1,4 @@
-# Itsytv
+# Itsytv for Mac
 
 [![Release](https://img.shields.io/github/v/release/nickustinov/itsytv-macos)](https://github.com/nickustinov/itsytv-macos/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/nickustinov/itsytv-macos/total)](https://github.com/nickustinov/itsytv-macos/releases)
@@ -7,72 +7,76 @@
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-brightgreen.svg)](https://www.apple.com/macos/sonoma/)
 [![Homebrew](https://img.shields.io/badge/homebrew-cask-yellow.svg)](https://formulae.brew.sh/cask/itsytv)
 
-A native macOS menu bar app for controlling your Apple TV. macOS has no built-in Apple TV remote – Itsytv fills the gap: d-pad, keyboard navigation, live text input, now playing, and an app launcher, speaking the same local-network protocol the Siri Remote uses. Free and open source (MIT), installable via Homebrew.
+Control your Apple TV from the Mac menu bar. Type a search with your keyboard, launch an app or pause a show without leaving the app you're working in.
 
-[![Download on the Mac App Store](https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-mac-app-store.svg)](https://apps.apple.com/app/itsytv/id6759216148)
-
-![itsytv hero](https://itsytv.app/itsytv-hero.png)
-
-## Also on iPhone
-
-Itsytv is now available on iOS with the same core experience plus features designed for mobile:
-
-- **TMDB lookup** for what's playing – poster art, ratings, and details for movies and TV shows
-- **Ergonomic design** for left- and right-handed use
+**[Download the latest DMG](https://github.com/nickustinov/itsytv-macos/releases/latest)** · [What's new](CHANGELOG.md) · [Website](https://itsytv.app)
 
 <p>
-  <img src="https://itsytv.app/_next/image?url=%2Fiphone-main.png&w=3840&q=75" width="300" alt="Itsytv iPhone remote" />
-  &nbsp;&nbsp;
-  <img src="https://itsytv.app/_next/image?url=%2Fiphone-app-launcher.png&w=3840&q=75" width="300" alt="Itsytv iPhone app launcher" />
+  <a href="docs/images/remote.png"><img src="docs/images/remote.png" width="49%" alt="Itsytv menu bar remote with playback controls and a directional pad" /></a>
+  <a href="docs/images/nearest-tv.png"><img src="docs/images/nearest-tv.png" width="49%" alt="An arrow marks Office TV as the nearest Apple TV in the device list" /></a>
 </p>
 
-[![Download on the App Store](https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg)](https://apps.apple.com/app/itsytv/id6759216148)
+## Install and pair
 
-## Features
-
-- **Menu bar remote** – control your Apple TV from a compact floating panel
-- **D-pad and buttons** – circular d-pad with directional navigation, select, home, menu/back, play/pause
-- **Keyboard navigation** – arrow keys, Return, Backspace, Escape, Space mapped to remote buttons, held like the Siri Remote (hold Escape for the Home screen). Optional key hints on the remote, and a Keyboard shortcuts window to try and change every key
-- **Text input** – type directly into Apple TV text fields with a live keyboard
-- **Now playing** – artwork, title, artist, progress bar, and playback controls
-- **App launcher** – grid of installed apps with icons fetched from the App Store; drag to reorder
-- **Multiple devices** – pair and switch between multiple Apple TVs
-- **Global hotkeys** – assign keyboard shortcuts to instantly open the remote for specific Apple TVs
-- **Per-device panel position** – remembers where you placed the remote for each Apple TV
-- **Launch at login** – optional auto-start from the menu bar
-- **Unpair** – remove pairing credentials from the panel menu
-- **AppleScript & Shortcuts** – script play/pause from anything that runs AppleScript
-
-## AppleScript and Shortcuts automation
-
-Itsytv exposes AppleScript commands, so the Apple TV becomes scriptable from Shortcuts, Keyboard Maestro, Hammerspoon, Raycast, or a plain shell:
-
-```bash
-osascript -e 'tell application "itsytv" to pause'
-osascript -e 'tell application "itsytv" to play'
-```
-
-Both commands are no-ops when nothing is playing, so they are safe to fire blindly. Some ideas:
-
-- A Shortcuts automation that pauses the Apple TV when a calendar meeting starts (Run AppleScript action)
-- A Hammerspoon or Keyboard Maestro hotkey that toggles playback without touching a remote
-- A cron job or `at` timer that pauses playback at bedtime
-
-There is also a Shortcuts action to open the remote panel for a specific Apple TV – handy on a Stream Deck.
-
-## Perfect companion to Itsyhome
-
-Itsytv pairs naturally with [Itsyhome](https://itsyhome.app) – a free macOS menu bar app for controlling your HomeKit devices. Manage lights, cameras, thermostats, locks, scenes, and 18+ accessory types without ever opening the Home app.
-
-![Itsyhome](https://itsytv.app/itsyhome.png)
-
-## Install
+The Mac app is free and open source. Open the DMG and drag Itsytv to Applications, or install it with Homebrew.
 
 ```bash
 brew install --cask itsytv
 ```
 
-Or download the latest DMG from [GitHub releases](https://github.com/nickustinov/itsytv-macos/releases).
+You need macOS 14 Sonoma or later on Apple silicon or Intel, and an Apple TV HD or Apple TV 4K running tvOS 15 or later.
+
+1. Connect your Mac and Apple TV to the same Wi-Fi network.
+2. Open Itsytv, allow local network access and choose your Apple TV from the menu bar.
+3. Enter the four-digit PIN shown on the TV. Itsytv saves the pairing in Keychain.
+
+## Which TV opens?
+
+**New in 2.0.** Take your Mac from the living room to the office and click the menu bar icon. If you've paired both TVs, Itsytv can open the one in the office. An arrow in the menu marks the nearest TV.
+
+With two or more paired TVs on the network, macOS asks for Bluetooth access when you open the remote. Itsytv listens for signals from nearby Apple TVs. The remote still runs over Wi-Fi. If you decline or the signals are too close to call, Itsytv opens the last TV you used.
+
+You can always choose a TV from the menu, give each TV a global hotkey or use the **Open itsytv remote** action in Shortcuts. Each TV remembers its own panel position.
+
+## Keyboard controls
+
+| Key | Action |
+|---|---|
+| Arrow keys | Move around |
+| Return | Select |
+| Escape | Go back |
+| Delete | TV / Home |
+| Space | Play or pause |
+| ⌘K | Type in an Apple TV text field |
+| ⌘F | Search installed apps |
+
+Open **Keyboard shortcuts** to try or change the keys. In the **Apps** tab, drag apps into your preferred order.
+
+## AppleScript and Shortcuts
+
+Run these examples individually in Terminal. In Shortcuts, use **Run AppleScript** with the `tell application` line inside the quotes.
+
+```bash
+osascript -e 'tell application "Itsytv" to pause'
+osascript -e 'tell application "Itsytv" to play'
+osascript -e 'tell application "Itsytv" to open remote "Office TV"'
+```
+
+**New in 2.0.** With the TV connected, list the profiles and substitute a name from the result for `Alex`. To send a video, copy its link first.
+
+```bash
+osascript -e 'tell application "Itsytv" to list profiles'
+osascript -e 'tell application "Itsytv" to switch profile "Alex"'
+osascript -e 'tell application "Itsytv" to open link (the clipboard as text)'
+```
+
+The app on the TV decides which links it accepts. See the [full scripting dictionary](itsytv/itsytv.sdef) for commands to launch apps, press buttons, read playback status and more.
+
+## Also on iPhone and iPad
+
+The [App Store edition](https://apps.apple.com/app/itsytv/id6759216148) is a one-time purchase covering iPhone, iPad and Mac. On iPhone and iPad you can put the controls on either side and look up the cast, plot and rating of a show when the app shares what's playing.
+
+For HomeKit lights, scenes and cameras in your Mac menu bar, see [Itsyhome](https://itsyhome.app).
 
 ## Troubleshooting
 
@@ -94,9 +98,9 @@ If the remote panel closes on its own shortly after connecting, your Apple TV's 
 
 ### Nothing happens when I launch the app
 
-Itsytv is a menu bar app – it lives in the top-right area of your screen as a small remote icon, not in the Dock. On MacBooks with a notch, macOS hides menu bar icons that don't fit behind the notch – silently, with no warning. If your menu bar is crowded, the itsytv icon may be there but invisible.
+Look for a small remote icon at the top right of your screen. On a MacBook with a notch, macOS can hide the icon when the menu bar is crowded.
 
-To fix this, hold **Cmd** and drag any icons you don't need off the menu bar. Once itsytv appears, Cmd-drag it to the right so it stays visible.
+Hold **⌘** and drag an unused icon off the menu bar. Once Itsytv appears, hold **⌘** and drag it to the right so it stays visible.
 
 ## FAQ
 
@@ -109,8 +113,8 @@ Apple TV 4th generation or later running tvOS 15+, on the same local network as 
 **Do I need the physical Siri Remote to pair?**
 No. The Apple TV shows a four-digit PIN on the TV screen and you type it into Itsytv. Credentials are stored in the macOS Keychain and the connection is end-to-end encrypted.
 
-**How is this different from other Apple TV remote apps?**
-Itsytv speaks Apple's native MediaRemote/Companion protocol over the local network – the same one the Siri Remote uses – so input is instant, with no cloud service or polling in between. Most remote apps in this category charge a subscription; Itsytv doesn't, and on the Mac you can read the source to verify what it does.
+**Why is the title missing or wrong?**
+Itsytv displays the title, artwork and playback progress the streaming app shares with Apple TV. Netflix no longer reports what's playing. Apple TV sometimes reports the wrong title, even when playback controls work.
 
 **Can it change the TV volume?**
 Yes, when the Apple TV controls volume over HDMI-CEC (Settings → Remotes and Devices → Volume Control on the Apple TV). Learned infrared volume codes only work from the physical remote, since Macs have no IR blaster.
@@ -122,7 +126,7 @@ More guides: [control Apple TV from your Mac](https://itsytv.app/en/guides/contr
 This app is a thin macOS UI layer on top of [itsytv-core](https://github.com/nickustinov/itsytv-core) – a Swift package that implements the Apple TV Companion Link and AirPlay protocols. The same core powers both the macOS and iOS apps.
 
 ```
-itsytv-macos/
+itsytv-macos/itsytv/
 ├── itsytvApp.swift              # App entry point
 ├── UI/
 │   ├── AppController.swift      # NSStatusItem, menu, floating panel, keyboard monitor
@@ -138,89 +142,62 @@ itsytv-macos/
 │   └── HighlightingMenuItemView.swift
 ├── AppIntents/
 │   └── OpenRemoteIntent.swift   # Shortcuts action to open the remote for a specific Apple TV
+├── Remote/
+│   └── OpenNearest.swift        # When to listen and which paired TV to open
 ├── MRP/
 │   └── Proto/                   # Protobuf definitions (.proto files)
 └── Utilities/
-    ├── UpdateChecker.swift      # GitHub release checker
+    ├── ScriptCommands.swift     # AppleScript command handlers
+    ├── UpdateChecker.swift      # Sparkle updates for direct downloads
     └── HotkeyManager.swift      # Global hotkey registration
 ```
 
 All protocol, crypto, discovery, and device management code lives in [itsytv-core](https://github.com/nickustinov/itsytv-core).
 
-## Requirements
+## Build from source
 
-- macOS 14.0 or later
-- Xcode 16.0 or later
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen) for project generation
-- Apple TV running tvOS 15 or later on the same local network
-
-## Setup
-
-### 1. Clone the repositories
-
-```bash
-git clone https://github.com/nickustinov/itsytv-macos.git
-git clone https://github.com/nickustinov/itsytv-core.git
-```
-
-Both repositories must be side by side – the Xcode project references `../itsytv-core` as a local Swift package.
-
-### 2. Install XcodeGen
+Use Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen). Clone both repositories into the same parent folder. The Mac project loads the Swift package at `../itsytv-core`.
 
 ```bash
 brew install xcodegen
-```
-
-### 3. Generate the Xcode project
-
-```bash
+git clone https://github.com/nickustinov/itsytv-core.git
+git clone https://github.com/nickustinov/itsytv-macos.git
 cd itsytv-macos
 xcodegen generate
-```
-
-### 4. Open and run
-
-```bash
 open itsytv.xcodeproj
 ```
 
-Select the **itsytv** scheme and run.
-
-## Building
-
-The project uses XcodeGen to generate the Xcode project from `project.yml`. After making changes to project configuration:
+Select the **itsytv** scheme to run the direct build. Regenerate the project after changing `project.yml`. To run the Mac and Core tests from the Mac repository, use the following commands.
 
 ```bash
-xcodegen generate
+xcodebuild test -scheme itsytv -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+(cd ../itsytv-core && swift test)
 ```
 
 ## Releasing
 
-1. Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `project.yml`
-2. Update `CHANGELOG.md`
-3. Build, sign, and package the DMG:
+Maintainers need the Developer ID certificate and provisioning profile, a Keychain profile for notarization and the Sparkle signing key. Update `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` and [the changelog](CHANGELOG.md). From 2.0 onward the Mac build number uses a two-digit minor version and a two-digit upload counter. The first 2.0.0 build is `200001`.
+
+Build and notarize the direct download. Set `version` to the release being built.
 
 ```bash
+version=2.0.0
+file="dist/Itsytv-$version.dmg"
 bash scripts/build-release.sh
+xcrun notarytool submit "$file" --keychain-profile itsytv-notary --wait
 ```
 
-4. Notarize and staple:
+After Apple accepts the submission, staple and validate the ticket. Stapling changes the file, so sign the final DMG for Sparkle and calculate its checksum last.
 
 ```bash
-xcrun notarytool submit dist/Itsytv-<VERSION>.dmg \
-    --apple-id <APPLE_ID> --team-id <TEAM_ID> \
-    --password <APP_SPECIFIC_PASSWORD> --wait
-xcrun stapler staple dist/Itsytv-<VERSION>.dmg
+xcrun stapler staple "$file"
+xcrun stapler validate "$file"
+spctl -a -vvv -t open --context context:primary-signature "$file"
+sign_update --account itsytv "$file"
+shasum -a 256 "$file"
 ```
 
-5. Create the GitHub release:
-
-```bash
-gh release create v<VERSION> dist/Itsytv-<VERSION>.dmg \
-    --title "v<VERSION>" --notes "Release notes here"
-```
-
-6. **Homebrew cask** – itsytv is in the official [homebrew-cask](https://formulae.brew.sh/cask/itsytv) repository with autobump enabled. BrewTestBot automatically detects new GitHub releases and opens a PR within ~3 hours. No manual action needed.
+Publish the DMG on GitHub with a tag pointing to the release commit. Verify the download before adding its URL, byte length, signature and release notes to the [Sparkle feed](https://itsytv.app/appcast.xml). The official [Homebrew cask](https://formulae.brew.sh/cask/itsytv) tracks GitHub releases automatically.
 
 ## License
 
