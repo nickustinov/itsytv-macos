@@ -587,7 +587,7 @@ struct AppGridView: View {
 
     @ViewBuilder
     private func appView(for app: (bundleID: String, name: String)) -> some View {
-        if let symbolName = AppIconFetcher.builtInSymbols[app.bundleID] {
+        if iconLoader.icons[app.bundleID] == nil, let symbolName = AppIconFetcher.builtInSymbols[app.bundleID] {
             AppleAppButton(name: app.name, symbolName: symbolName) {
                 manager.launchApp(bundleID: app.bundleID)
             }

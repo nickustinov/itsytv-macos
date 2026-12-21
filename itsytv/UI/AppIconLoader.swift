@@ -9,7 +9,7 @@ final class AppIconLoader {
     func loadIcons(for apps: [(bundleID: String, name: String)]) {
         for app in apps {
             guard icons[app.bundleID] == nil, !pending.contains(app.bundleID) else { continue }
-            guard AppIconFetcher.builtInSymbols[app.bundleID] == nil else { continue }
+            guard AppIconFetcher.appStoreID(for: app.bundleID) != nil else { continue }
             pending.insert(app.bundleID)
 
             AppIconFetcher.fetchIconData(bundleID: app.bundleID, name: app.name) { [weak self] data in
