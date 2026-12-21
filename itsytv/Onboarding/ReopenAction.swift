@@ -7,9 +7,9 @@ enum ReopenAction: Equatable {
     case openRemote(deviceID: String)
     case showDevices
 
-    static func decide(remoteIsOpen: Bool, lastPairedDeviceNearby: String?) -> ReopenAction {
+    static func decide(remoteIsOpen: Bool, deviceToOpen: String?) -> ReopenAction {
         if remoteIsOpen { return .focusRemote }
-        if let lastPairedDeviceNearby { return .openRemote(deviceID: lastPairedDeviceNearby) }
+        if let deviceToOpen { return .openRemote(deviceID: deviceToOpen) }
         return .showDevices
     }
 }

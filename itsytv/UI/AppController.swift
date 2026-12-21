@@ -21,6 +21,7 @@ final class AppController: NSObject, NSMenuDelegate {
     private var clickOutsideMonitor: Any?
     private var keyHold: KeyHold?
     private var alwaysOnTopObserver: NSObjectProtocol?
+    private var wakeObserver: NSObjectProtocol?
 
     init(manager: AppleTVManager, iconLoader: AppIconLoader) {
         self.manager = manager
@@ -31,11 +32,18 @@ final class AppController: NSObject, NSMenuDelegate {
         startObserving()
         setupHotkeyHandler()
         manager.startScanning()
+        updateNearestListening()
+        observeWake()
     }
 
     func cleanup() {
         removeKeyboardMonitor()
         removeClickOutsideMonitor()
+        manager.stopListeningForNearest()
+        if let observer = wakeObserver {
+            NSWorkspace.shared.notificationCenter.removeObserver(observer)
+            wakeObserver = nil
+        }
         if let observer = alwaysOnTopObserver {
             NotificationCenter.default.removeObserver(observer)
             alwaysOnTopObserver = nil
@@ -144,25 +152,59 @@ final class AppController: NSObject, NSMenuDelegate {
             return
         }
 
-        // Remote closed + a reachable, paired last device → open it directly.
-        // Everything else (remote open, right-click, no/unreachable last device)
+        // Remote closed + a reachable, paired Apple TV to open → open it directly.
+        // Everything else (remote open, right-click, none reachable)
         // falls back to the dropdown, as before.
         if !wantsMenu,
            panel?.isVisible != true,
            case .disconnected = manager.connectionStatus,
-           let lastID = lastPairedDeviceNearby {
-            openRemote(for: lastID)
+           let deviceID = deviceToOpen {
+            updateNearestListening(isOpening: true)
+            openRemote(for: deviceID)
         } else {
             showMenu()
         }
     }
 
+    /// The paired Apple TV Itsytv opens by itself: the nearest one, or else the last one used.
+    private var deviceToOpen: String? {
+        OpenNearest.deviceToOpen(nearest: manager.nearestDeviceID, last: lastPairedDeviceOnNetwork) {
+            KeychainStorage.load(for: $0) != nil
+        }
+    }
+
     /// The last connected Apple TV, if it's paired and on the network right now.
-    private var lastPairedDeviceNearby: String? {
+    private var lastPairedDeviceOnNetwork: String? {
         guard let lastID = manager.lastConnectedDeviceID,
               KeychainStorage.load(for: lastID) != nil,
               manager.discoveredDevices.contains(where: { $0.id == lastID }) else { return nil }
         return lastID
+    }
+
+    // MARK: - Nearest Apple TV
+
+    private func updateNearestListening(isOpening: Bool = false) {
+        let pairedCount = manager.discoveredDevices.filter { KeychainStorage.load(for: $0.id) != nil }.count
+        if OpenNearest.listens(
+            pairedCount: pairedCount,
+            disconnected: manager.connectionStatus == .disconnected,
+            asksForAccess: manager.listeningAsksForAccess,
+            isOpening: isOpening
+        ) {
+            manager.startListeningForNearest()
+        } else {
+            manager.stopListeningForNearest()
+        }
+    }
+
+    /// The Mac may wake up in another room: forget what was heard before and listen again right away.
+    private func observeWake() {
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.manager.stopListeningForNearest()
+            self?.updateNearestListening()
+        }
     }
 
     // MARK: - When the menu bar icon can't be seen
@@ -184,11 +226,12 @@ final class AppController: NSObject, NSMenuDelegate {
     /// something, so a hidden icon doesn't leave the app unreachable.
     func handleReopen() {
         switch ReopenAction.decide(remoteIsOpen: panel?.isVisible == true,
-                                   lastPairedDeviceNearby: lastPairedDeviceNearby) {
+                                   deviceToOpen: deviceToOpen) {
         case .focusRemote:
             NSApp.activate(ignoringOtherApps: true)
             panel?.makeKeyAndOrderFront(nil)
         case .openRemote(let deviceID):
+            updateNearestListening(isOpening: true)
             openRemote(for: deviceID)
         case .showDevices:
             showDevices()
@@ -241,6 +284,7 @@ final class AppController: NSObject, NSMenuDelegate {
         lastKnownStatus = currentStatus
         lastKnownDeviceCount = currentDeviceCount
         if currentStatus != .pairing { pairingItem = nil }
+        updateNearestListening()
 
         switch currentStatus {
         case .disconnected:
@@ -371,16 +415,17 @@ final class AppController: NSObject, NSMenuDelegate {
             menu.addItem(scanning)
         } else {
             let sorted = manager.discoveredDevices.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+            let nearestID = manager.nearestDeviceID
             for device in sorted {
                 let isPaired = KeychainStorage.load(for: device.id) != nil
                 if isPaired { hasPairedDevice = true }
-                let item = createDeviceItem(device: device, isPaired: isPaired)
+                let item = createDeviceItem(device: device, isPaired: isPaired, isNearest: device.id == nearestID)
                 menu.addItem(item)
             }
         }
     }
 
-    private func createDeviceItem(device: AppleTVDevice, isPaired: Bool) -> NSMenuItem {
+    private func createDeviceItem(device: AppleTVDevice, isPaired: Bool, isNearest: Bool) -> NSMenuItem {
         let height = DS.ControlSize.menuItemHeight
         let width = DS.ControlSize.menuItemWidth
 
@@ -414,6 +459,18 @@ final class AppController: NSObject, NSMenuDelegate {
             hotkeyLabel.textColor = .tertiaryLabelColor
             containerView.addSubview(hotkeyLabel)
             labelRightEdge = hotkeyX - DS.Spacing.sm
+        }
+
+        // Marks the nearest Apple TV (right-aligned, before the hotkey)
+        if isNearest {
+            let nearestX = labelRightEdge - iconSize
+            let nearestView = NSImageView(frame: NSRect(x: nearestX, y: iconY, width: iconSize, height: iconSize))
+            nearestView.image = NSImage(systemSymbolName: "location.fill", accessibilityDescription: "Nearest")?
+                .withSymbolConfiguration(.init(pointSize: 10, weight: .regular))
+            nearestView.contentTintColor = .tertiaryLabelColor
+            nearestView.imageScaling = .scaleNone
+            containerView.addSubview(nearestView)
+            labelRightEdge = nearestX - DS.Spacing.sm
         }
 
         // Name label

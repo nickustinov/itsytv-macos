@@ -76,6 +76,11 @@
             <cocoa class="ITSLaunchAppScriptCommand"/>
             <direct-parameter type="text" description="App bundle ID (e.g. com.netflix.Netflix) or display name."/>
         </command>
+        <command name="open link" code="iTSvlink"
+                 description="Open a link on the Apple TV, such as one shared from a streaming app.">
+            <cocoa class="ITSOpenLinkScriptCommand"/>
+            <direct-parameter type="text" description="The link to open."/>
+        </command>
         <command name="open remote" code="iTSvopen"
                  description="Open the Itsytv floating remote window for the specified or last paired Apple TV.">
             <cocoa class="ITSOpenRemoteScriptCommand"/>
@@ -95,6 +100,16 @@
                  description="Return JSON array of launchable apps on the connected Apple TV.">
             <cocoa class="ITSListAppsScriptCommand"/>
             <result type="text" description="JSON array of {bundleID, name} objects."/>
+        </command>
+        <command name="list profiles" code="iTSvprof"
+                 description="Return JSON array of the profile names on the connected Apple TV.">
+            <cocoa class="ITSListProfilesScriptCommand"/>
+            <result type="text" description="JSON array of profile names."/>
+        </command>
+        <command name="switch profile" code="iTSvswpr"
+                 description="Switch the connected Apple TV to another profile.">
+            <cocoa class="ITSSwitchProfileScriptCommand"/>
+            <direct-parameter type="text" description="Profile name."/>
         </command>
         <command name="list devices" code="iTSvdevs"
                  description="Return JSON array of discovered Apple TVs.">

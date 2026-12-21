@@ -26,6 +26,8 @@
 	<true/>
 	<key>NSAppleScriptEnabled</key>
 	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Itsytv uses Bluetooth to open the Apple TV in the room you’re in.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>itsytv needs local network access to discover and control Apple TV devices on your network.</string>
 	<key>NSBonjourServices</key>

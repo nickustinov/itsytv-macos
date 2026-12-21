@@ -286,6 +286,24 @@ final class LaunchAppScriptCommand: NSScriptCommand {
     }
 }
 
+@objc(ITSOpenLinkScriptCommand)
+final class OpenLinkScriptCommand: NSScriptCommand {
+    override func performDefaultImplementation() -> Any? {
+        guard let text = (directParameter as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+              let link = URL(string: text), link.scheme != nil else {
+            scriptErrorNumber = errAEParamMissed
+            scriptErrorString = "Missing link"
+            return nil
+        }
+        Task { @MainActor in
+            guard let manager = AppDelegate.shared?.manager else { return }
+            ensureConnected(manager)
+            manager.openLink(link)
+        }
+        return nil
+    }
+}
+
 @objc(ITSOpenRemoteScriptCommand)
 final class OpenRemoteScriptCommand: NSScriptCommand {
     override func performDefaultImplementation() -> Any? {
@@ -403,6 +421,32 @@ final class ListAppsScriptCommand: NSScriptCommand {
             guard let manager = AppDelegate.shared?.manager else { return "[]" }
             let apps = manager.orderedApps.map { ScriptAppPayload(bundleID: $0.bundleID, name: $0.name) }
             return encodeJSON(apps)
+        }
+    }
+}
+
+@objc(ITSListProfilesScriptCommand)
+final class ListProfilesScriptCommand: NSScriptCommand {
+    override func performDefaultImplementation() -> Any? {
+        MainActor.assumeIsolated {
+            encodeJSON((AppDelegate.shared?.manager.profiles ?? []).map(\.name))
+        }
+    }
+}
+
+@objc(ITSSwitchProfileScriptCommand)
+final class SwitchProfileScriptCommand: NSScriptCommand {
+    override func performDefaultImplementation() -> Any? {
+        MainActor.assumeIsolated {
+            let name = (directParameter as? String)?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            guard let manager = AppDelegate.shared?.manager,
+                  let profile = manager.profiles.first(where: { $0.name.lowercased() == name }) else {
+                scriptErrorNumber = errAEParamMissed
+                scriptErrorString = "No such profile on the connected Apple TV"
+                return nil
+            }
+            manager.switchProfile(to: profile)
+            return nil
         }
     }
 }
