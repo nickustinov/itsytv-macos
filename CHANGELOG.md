@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0
+
+- The Apple TV in the room you're in – with two or more paired, clicking the menu bar icon or opening Itsytv again opens the nearest one, found by the Bluetooth signal Apple TVs send. An arrow marks it in the list. When none is clearly nearer, the last one used opens, as before; hotkeys, Shortcuts and AppleScript still open the Apple TV they name. macOS asks for Bluetooth once, when you open the remote (thanks Anders for the request)
+- New AppleScript commands – `open link` opens a link from a streaming app or website on the Apple TV, `list profiles` returns its profiles and `switch profile` switches to one of them
+- The Apple TV app shows its own icon in the apps grid, instead of a grey symbol
+
 ## 1.11.2
 
 - Fix the remote quitting when the Apple TV plays something without a fixed length, such as live TV or a live stream – the time next to the progress bar couldn't handle a missing length (thanks Thilo)
