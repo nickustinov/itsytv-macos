@@ -1,6 +1,47 @@
 import XCTest
 
 final class RemoteWindowTests: XCTestCase {
+    // MARK: - Connection and discovery updates
+
+    func testBackgroundConnectionAndRediscoveryLeaveTheRemoteClosed() {
+        var window = RemoteWindow()
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "living-room"))
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "living-room"))
+        XCTAssertFalse(window.isOpen)
+    }
+
+    func testOpeningAPairedRemoteDoesNotFocusItAgainWhenConnected() {
+        var window = RemoteWindow()
+        window.connecting(to: "living-room")
+        window.opened(for: "living-room")
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "living-room"))
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "living-room"))
+    }
+
+    func testManualPairingOpensTheRemoteOnce() {
+        var window = RemoteWindow()
+        window.connecting(to: "living-room")
+        XCTAssertTrue(window.shouldOpenOnConnection(to: "living-room"))
+        window.opened(for: "living-room")
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "living-room"))
+    }
+
+    func testCancelledPairingDoesNotOpenOnABackgroundRetry() {
+        var window = RemoteWindow()
+        window.connecting(to: "living-room")
+        window.closed()
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "living-room"))
+        window.connecting(to: "living-room")
+        XCTAssertTrue(window.shouldOpenOnConnection(to: "living-room"))
+    }
+
+    func testAnotherTVDoesNotInheritTheRequestToOpen() {
+        var window = RemoteWindow()
+        window.connecting(to: "living-room")
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "bedroom"))
+        XCTAssertFalse(window.shouldOpenOnConnection(to: "living-room"))
+    }
+
     // MARK: - Picking an Apple TV (menu, Shortcuts)
 
     func testWithTheRemoteClosedPickingConnects() {

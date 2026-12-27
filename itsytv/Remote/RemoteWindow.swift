@@ -8,6 +8,7 @@
 struct RemoteWindow {
     /// The Apple TV the open remote shows; nil while the remote is closed.
     private(set) var deviceID: String?
+    private var requestedDeviceID: String?
 
     var isOpen: Bool { deviceID != nil }
 
@@ -25,16 +26,31 @@ struct RemoteWindow {
     }
 
     mutating func opened(for deviceID: String) {
+        requestedDeviceID = nil
         self.deviceID = deviceID
     }
 
-    /// Itsytv connects to `deviceID`. An open remote now shows it; a closed one stays closed.
+    /// Only an explicit request to open the remote comes through here. A paired TV opens
+    /// immediately. For a new TV, keep the request until pairing finishes.
     mutating func connecting(to deviceID: String) {
-        if isOpen { self.deviceID = deviceID }
+        if isOpen {
+            self.deviceID = deviceID
+        } else {
+            requestedDeviceID = deviceID
+        }
     }
 
     mutating func closed() {
         deviceID = nil
+        requestedDeviceID = nil
+    }
+
+    /// Discovery changes can report the same connection repeatedly. Consume the request once.
+    mutating func shouldOpenOnConnection(to deviceID: String?) -> Bool {
+        defer { requestedDeviceID = nil }
+        guard let deviceID else { return false }
+        if isOpen { self.deviceID = deviceID }
+        return requestedDeviceID == deviceID
     }
 
     /// - Parameter connectionOpen: The connection hasn't ended – it's connecting, pairing or connected.

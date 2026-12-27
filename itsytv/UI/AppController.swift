@@ -91,6 +91,12 @@ final class AppController: NSObject, NSMenuDelegate {
             return
         }
 
+        // A script may already have connected without opening a window.
+        if panel == nil, manager.connectionStatus == .connected, manager.connectedDeviceID == targetID {
+            showPanel()
+            return
+        }
+
         // The remote for this device is already up (maybe on another desktop or
         // behind a full-screen app): bring it here instead of reconnecting into
         // a window nobody can see.
@@ -149,6 +155,11 @@ final class AppController: NSObject, NSMenuDelegate {
         // app): a left-click fetches it here rather than showing the menu.
         if !wantsMenu, let panel, !panel.isOnActiveSpace || !panel.isVisible {
             bringPanelHere()
+            return
+        }
+
+        if !wantsMenu, panel == nil, manager.connectionStatus == .connected {
+            showPanel()
             return
         }
 
@@ -296,11 +307,18 @@ final class AppController: NSObject, NSMenuDelegate {
             } else {
                 rebuildMenu()
             }
-        case .pairing, .localNetworkDenied, .error:
+        case .pairing:
+            rebuildMenu()
+        case .localNetworkDenied, .error:
+            if panel == nil { remoteWindow.closed() }
             rebuildMenu()
         case .connected:
-            menu.cancelTracking()
-            showPanel()
+            if remoteWindow.shouldOpenOnConnection(to: manager.connectedDeviceID) {
+                menu.cancelTracking()
+                showPanel()
+            } else {
+                rebuildMenu()
+            }
         }
     }
 

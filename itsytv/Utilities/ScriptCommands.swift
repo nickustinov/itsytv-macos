@@ -338,10 +338,10 @@ final class ConnectTVScriptCommand: NSScriptCommand {
                     $0.id.lowercased() == lowered || $0.name.lowercased() == lowered
                 }) {
                     manager.connect(to: device)
-                    return
                 }
+            } else {
+                manager.connectToLastConnectedDevice()
             }
-            manager.connectToLastConnectedDevice()
         }
         return nil
     }
